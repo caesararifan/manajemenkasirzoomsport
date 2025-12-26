@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Pembayaran QRIS (PRODUCTION)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <script type="text/javascript"
+      src="https://app.midtrans.com/snap/snap.js"
+      data-client-key="Mid-client-ywN7aQbi4dz9r3bx"></script>
+</head>
+<body>
+    <h2 style="color: red;">Test Pembayaran Midtrans (PRODUCTION / UANG ASLI)</h2>
+    <p>Hati-hati, scan QRIS di sini akan memotong saldo GoPay/Rekening Anda!</p>
+    
+    <input type="text" id="snapToken" placeholder="Paste Snap Token di sini..." style="width: 300px; padding: 10px;">
+    <button id="pay-button" style="padding: 10px; background-color: red; color: white; font-weight: bold;">BAYAR (REAL MONEY)</button>
+
+    <script type="text/javascript">
+      var payButton = document.getElementById('pay-button');
+      payButton.addEventListener('click', function () {
+        var token = document.getElementById('snapToken').value;
+        
+        if(!token) { alert("Token belum diisi!"); return; }
+
+        // Memunculkan Pop-up Midtrans Production
+        window.snap.pay(token, {
+          onSuccess: function(result){ alert("Pembayaran SUKSES! Saldo terpotong."); console.log(result); },
+          onPending: function(result){ alert("Menunggu Pembayaran!"); console.log(result); },
+          onError: function(result){ alert("Pembayaran GAGAL!"); console.log(result); },
+          onClose: function(){ alert('Anda menutup popup tanpa menyelesaikan pembayaran'); }
+        });
+      });
+    </script>
+</body>
+</html>
